@@ -1,0 +1,68 @@
+-- โค้ดระบบเมนูเสกของภาษาไทย และควบคุมด้วยคีย์บอร์ด
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+-- สร้าง ScreenGui และ Frame หลัก (สามารถปรับแต่งหน้าตาได้ที่นี่)
+local screenGui = script.Parent
+screenGui.Name = "ThaiSpawnerGui"
+
+-- สร้างกรอบเมนูหลัก
+local mainFrame = Instance.new("Frame")
+mainFrame.Size = UDim2.new(0, 300, 0, 250)
+mainFrame.Position = UDim2.new(0.5, -150, 0.5, -125)
+mainFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+mainFrame.Visible = false -- เริ่มต้นซ่อนเมนูไว้
+mainFrame.Parent = screenGui
+
+-- ข้อความหัวข้อเมนู
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Size = UDim2.new(1, 0, 0, 40)
+titleLabel.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+titleLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+titleLabel.TextSize = 20
+titleLabel.Text = "เมนูเสกไอเทม"
+titleLabel.Parent = mainFrame
+
+-- ฟังก์ชันสร้างปุ่มเสกของ
+local function createButton(name, positionY, itemType)
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(0.8, 0, 0, 45)
+	btn.Position = UDim2.new(0.1, 0, 0, positionY)
+	btn.BackgroundColor3 = Color3.fromRGB(0, 120, 215)
+	btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	btn.TextSize = 16
+	btn.Text = name
+	btn.Parent = mainFrame
+	
+	-- เหตุการณ์เมื่อคลิกปุ่มเสกของ
+	btn.MouseButton1Click:Connect(function()
+		print("กำลังเสก: " .. name)
+		
+		-- [ส่วนใส่โค้ดเสกของจริงของคุณ] 
+		-- ตัวอย่างจำลองการเพิ่ม item เข้าตัวละครหรือเรียกใช้ RemoteEvent
+		if itemType == "sword" then
+			-- ตัวอย่าง: ส่งสัญญาณไป Server เพื่อเสกดาบ
+			-- ReplicatedStorage.RemoteEvents.SpawnItem:FireServer("Sword")
+		elseif itemType == "potion" then
+			-- ตัวอย่างเสKYาฟื้นเลือด
+		end
+	end)
+end
+
+-- สร้างปุ่มจำลองในเมนู
+createButton("เสกดาบวิเศษ", 60, "sword")
+createButton("เสกยาเพิ่มเลือด", 120, "potion")
+createButton("เสกปีก/หาง", 180, "wing")
+
+-- ระบบกดปุ่มคีย์บอร์ดบนคอมพิวเตอร์เพื่อเปิด-ปิดเมนู
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+	if not gameProcessed then
+		-- กำหนดให้กดปุ่ม 'E' หรือปุ่ม 'Insert' บนคีย์บอร์ดเพื่อเปิด/ปิดเมนู
+		if input.KeyCode == Enum.KeyCode.E then
+			mainFrame.Visible = not mainFrame.Visible
+		end
+	end
+end)
+
